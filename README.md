@@ -5,7 +5,7 @@ Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and 
 - [Release guide](final_release/README.md) maps the manuscript tables and numerical checks to the saved evidence.
 - [Code and protocols](final_release/code/) contain the generators, verification scripts, experiment settings and pinned Python dependencies.
 - [Results](final_release/results/) contain the saved rank sweeps, diagrams, radial-noise and winding checks, and smooth-curve experiments.
-- [Manuscript record](final_release/manuscript_record.json) identifies the LaTeX source, compiled PDF and figure by SHA-256. The manuscript and Overleaf files are distributed in the companion manuscript package.
+
 
 ## Verify the archive
 

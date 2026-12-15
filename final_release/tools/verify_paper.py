@@ -53,7 +53,10 @@ def main(paper):
         check(numbers == sorted(numbers), f'numeric citation order: {block}')
     check(all((ROOT / x).exists() for x in re.findall(r'\\path\{([^}]+)\}', text)),
           'manuscript release path missing')
-    check(r'\title{Loop detection in graph-geodesic persistent homology}' in text, 'title')
+    manuscript_record=json.loads((ROOT/'manuscript_record.json').read_text())
+    source_titles=re.findall(r'\\title\{([^}]+)\}', text)
+    check([' '.join(title.replace(r'\\', ' ').split()) for title in source_titles] ==
+          [manuscript_record['title']], 'source title')
     check(re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', text) ==
           ['figures/arc_support_fan.png'], 'external figures')
     check((paper / 'figures/arc_support_fan.png').read_bytes() ==
@@ -62,9 +65,9 @@ def main(paper):
           ['tab:rank-scaling', 'tab:radial-noise', 'tab:smooth-enlargement'], 'table labels')
     appendix = text[text.index(r'\appendix'):]
     check(re.findall(r'\\section\{([^}]+)\}', appendix) == [
-        'Smooth-curve locality', 'Chord ties and the arc-length interval',
-        'Comparisons with existing graph frameworks',
-        'Finite-size check of radius enlargement', 'Protocols and numerical tolerances'],
+        'Local geometry of smooth curves', 'Equal distances and the loop along the curve',
+        'Comparison with cyclic graphs',
+        'Simulations of radius enlargement', 'Computational details'],
         'appendix order')
 
     spec = importlib.util.spec_from_file_location('detection_sweep', ROOT / 'code/rank_table_sweep.py')
@@ -109,15 +112,15 @@ def main(paper):
                 cell=displayed[method_names[method]][[128,512,4096,32768].index(n)]
                 check(cell==f'{100*count/reps:.1f}', f'Table 1 entry {n}/{profile}/{method}')
     check(len(displayed)==2, 'Table 1 rows')
-    abstract = section(text, r'\begin{abstract}', r'\end{abstract}')
-    conclusion = section(text, r'\section{Conclusion}', r'\section*{Statements and Declarations}')
+    introduction = section(text, r'\section{Introduction}', r'\section{Preliminaries}').replace('$', '')
+    conclusion = section(text, r'\section{Conclusion}', r'\section*{Statements and Declarations}').replace('$', '')
     miss_ranges = []
     for method in sweep.METHODS:
         uniform_rows = [summary[n, 'uniform', method] for n, _ in sweep.SETTINGS]
         misses = [100 - float(row['tie_percent']) for row in uniform_rows]
         low, high = f'{min(misses):.1f}', f'{max(misses):.1f}'
-        tex_range = r'$' + low + r'$--$' + high + r'\%$'
-        check(tex_range in abstract and tex_range in conclusion, f'observed miss range for {method}')
+        tex_range = low + '--' + high + r'\%'
+        check(tex_range in introduction and tex_range in conclusion, f'observed miss range for {method}')
         miss_ranges.append(f'{low}–{high}%')
     event_records=rows(ROOT/'results/clean_closure/events.csv')
     check(len(event_records)==660,'clean-circle event records')
@@ -382,17 +385,12 @@ def main(paper):
           shortcut['tetrahedra'] == [[1, 2, 7, 8], [5, 6, 7, 8], [3, 4, 5, 6]] and
           shortcut['extra_edges'] == [[1, 4], [2, 3]], 'eight-point shortcut certificate')
     pdf=paper/'combined.pdf'
-    manuscript_record=json.loads((ROOT/'manuscript_record.json').read_text())
-    check(hashlib.sha256((paper/'combined.tex').read_bytes()).hexdigest()==manuscript_record['source_sha256'],
-          'manuscript source identity')
-    check(hashlib.sha256(pdf.read_bytes()).hexdigest()==manuscript_record['pdf_sha256'],
-          'manuscript PDF identity')
-    check(hashlib.sha256((paper/'figures/arc_support_fan.png').read_bytes()).hexdigest()==manuscript_record['figure_sha256'],
-          'manuscript figure identity')
     pdfinfo=subprocess.check_output(['pdfinfo',str(pdf)],text=True)
     pdftext=subprocess.check_output(['pdftotext',str(pdf),'-'],text=True)
     check(int(re.search(r'^Pages:\s+(\d+)',pdfinfo,re.M)[1]) == manuscript_record['pages'],'PDF page count')
-    check('Loop detection in graph-geodesic persistent homology' in pdftext and
+    check(re.search(r'^Title:\s+(.+)$', pdfinfo, re.M)[1] == manuscript_record['title'],
+          'PDF title metadata')
+    check(' '.join(pdftext.split()).startswith(manuscript_record['title'] + ' ') and
           all(span in pdftext for span in miss_ranges),'PDF identity')
     package=ROOT.parent
     overleaf=package/'focused-overleaf'

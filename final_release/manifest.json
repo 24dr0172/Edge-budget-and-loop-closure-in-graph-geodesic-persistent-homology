@@ -2,9 +2,9 @@
   "algorithm": "SHA-256",
   "scope": "All release files except this manifest.",
   "sha256": {
-    "CITATION.cff": "6743ff1a3fe2adce663e752bab4d17168bbc358dadd00fbf7ae39cec096ff015",
+    "CITATION.cff": "6a0c46003dd6d336a22e23cac73a50e53a4794d39a8d002e0cfc4ad44c064318",
     "LICENSE": "f759ddc5af29fc92b51fa0079c44a12af630cb246ece5de727a2b67ad51abfb3",
-    "README.md": "3003215776837e6a916e565b8dddf472897665f25cc7d2b6afeea035ff66a053",
+    "README.md": "15b3f13ba9e0e1491ede07913f134d67cf6206ab1ceb77454d5a78b4a17b7090",
     "code/README.md": "322eadd40331e7883402f7b06d553c9ba7b3592d34f83a4fcc87067e7d10d9e5",
     "code/check_exceptional.py": "02ec8e3186441b440cb62154ab1a6636085dbfd5274879f38a8124888016b899",
     "code/check_interpolation.py": "bf1062045b2fb285599f01b959ac5cada83715f67522d7007086d8c20231376c",
@@ -29,7 +29,7 @@
     "code/verify_separation.py": "a9f869f2389b0b0c78ce1e32ec1307bdf5f3254be524edba2468770f992a2df7",
     "code/verify_small_examples.py": "06300853483ddfacb9d15b6189f4c09a3af8ad5ff1894044a4669525df5d911d",
     "manuscript_figures/arc_support_fan.png": "9c526e3e8477175f02b441864b118b7f7de262c856aa1ec45ab3164b0f30aba7",
-    "manuscript_record.json": "bf4f48efb8492f2c0b3dd0e2575702eaa599ebcc4c5545cea977a2de05ef6eb5",
+    "manuscript_record.json": "96909660782d5f4621a970d87cb51c06e8946ca47d7e2cc87bf8fbbd2659eca8",
     "results/README.md": "d5d1e9cee1aec5944c4f79882b59467ee22151911776f8215c9405389fd9e4ae",
     "results/clean_closure/clouds.csv": "8da7057dc98e4f1d1b97f5960590c9c67a5c0866b713480ef6da79a47d1f35e0",
     "results/clean_closure/event_table.csv": "69e5e0b40c0cbfa60e2adce56fbb1cbb4285a641faec26415c2bd0e4722ce122",
@@ -506,7 +506,7 @@
     "results/smooth_curve_enlargement/curve_constants.json": "e5ee680329f8bf504988964e664e9b365c2897022590db80b5ffab4dcbff38ca",
     "results/smooth_curve_enlargement/spot_checks.csv": "8622a838734c266f2006df95af7651f9b2243650e755597be9ddfcc425bd363b",
     "results/smooth_curve_enlargement/summary.csv": "04c2b60fd0af137aa168bb063ea83941b776377458977a0efa4f92f3748c5896",
-    "tools/verify_paper.py": "3e38cfed4173a4ca5761561be8cdd2e434ef018b98ed27059c83359997f341ca",
+    "tools/verify_paper.py": "82e77e8b505d1caa8a565ffc0be13e507afc05e16e5d50014a0cfd48a7d83e1c",
     "tools/verify_release.py": "865808d47e1e8cc5297fbd5a9deced8aacdc5efd41a37cd80c3a08e98626384e"
   }
 }

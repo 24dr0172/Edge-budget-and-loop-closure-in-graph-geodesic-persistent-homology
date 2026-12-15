@@ -1,8 +1,8 @@
-# Loop detection in graph-geodesic persistent homology
+# Connectedness and loop detection in graph geodesic persistent homology
 
-Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari. The accompanying paper studies loop detection in graph-geodesic persistent homology for samples of simple closed curves, including circle orderings, radius enlargement, radial noise, and numerical locality checks.
+Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari. The accompanying paper studies connectedness and loop detection in graph geodesic persistent homology for samples of simple closed curves, including circle orderings, radius enlargement, radial noise, and numerical locality checks.
 
-This release accompanies the 32-page manuscript. The manuscript record identifies the LaTeX source, compiled PDF and figure by SHA-256. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.2 repository snapshot](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/tree/v1.0.2/final_release).
+This release accompanies the 30-page manuscript. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.2 repository snapshot](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/tree/v1.0.2/final_release).
 
 ## Install and verify
 
@@ -15,7 +15,7 @@ python3 -m pip install -r code/requirements.txt
 python3 tools/verify_release.py
 ```
 
-This command checks release hashes, rank summaries and selected seed replays, noise and winding records, peanut diagrams, and numerical-check provenance. Run `python3 tools/verify_paper.py` from this folder in the complete companion package to compare the manuscript's reported results with the saved evidence and verify the PDF and Overleaf files. The default manuscript directory is `../main-paper/`. Use `--manuscript-dir /path/to/main-paper` to verify another copy of the recorded manuscript alongside the same Overleaf project.
+This command checks release hashes, rank summaries and selected seed replays, noise and winding records, peanut diagrams, and numerical-check provenance. Run `python3 tools/verify_paper.py` from this folder in the complete companion package to compare the manuscript's reported results with the saved evidence and verify the PDF and Overleaf files. The default manuscript directory is `../main-paper/`. Use `--manuscript-dir /path/to/main-paper` to verify another copy of the manuscript alongside the same Overleaf project.
 
 ## Data map
 
@@ -46,6 +46,6 @@ The code guide gives full-cohort commands and single-seed replays for the clean-
 
 ## AI use, citation and license
 
-Generative-AI tools (Anthropic, OpenAI) were used for language editing, code prototyping and checking for gaps and errors in proofs. The authors checked the definitions, theorem statements, proofs and experimental results and take full responsibility for the manuscript.
+Generative-AI tools (Anthropic, OpenAI) were used for language editing and code prototyping. The authors checked the definitions, theorem statements, proofs and experimental results and take full responsibility for the manuscript.
 
-Cite Singh, Sen and Tiwari, *Loop detection in graph-geodesic persistent homology*; see [CITATION.cff](CITATION.cff). Code is under MIT; data, figures and documentation are under CC BY 4.0. See [LICENSE](LICENSE).
+Cite Singh, Sen and Tiwari, *Connectedness and loop detection in graph geodesic persistent homology*; see [CITATION.cff](CITATION.cff). Code is under MIT; data, figures and documentation are under CC BY 4.0. See [LICENSE](LICENSE).

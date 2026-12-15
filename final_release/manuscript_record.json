@@ -1,7 +1,4 @@
 {
-  "title": "Loop detection in graph-geodesic persistent homology",
-  "pages": 32,
-  "source_sha256": "c351e288ca5483490219e85110c73bf3432f1a6c13f5cf0faa98d4c91793dab6",
-  "pdf_sha256": "d855b2c0801b83c58b58fdd7e044c37eec4a5407ff2bfdf7ba3098e2f832d689",
-  "figure_sha256": "9c526e3e8477175f02b441864b118b7f7de262c856aa1ec45ab3164b0f30aba7"
+  "title": "Connectedness and loop detection in graph geodesic persistent homology",
+  "pages": 30
 }

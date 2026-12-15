@@ -32,13 +32,40 @@ Load `.npz` files with `numpy.load(path, allow_pickle=False)`. The configuration
 
 ## Sampling and numerical checks
 
-The two nearest-neighbour rules use the same point sets. For the additional profiles, a uniform phase shifts the cosine density 1 + 0.8 cos(2π(s − φ)) and centres the quarter-circle trough at φ + 1/2. The trough density is 1/7 inside the trough and 9/7 elsewhere. Profiles within a seed share the same uniform draws. The separate full-diagram experiment used 20 new samples per profile at n = 512.
+### Paired sampling
 
-In the radial-noise study, each displacement is the amplitude times an independent uniform draw on [−1, 1] in the outward unit normal direction. Both rules use the same noisy point set at each amplitude, and each clean sample reuses its noise draws across amplitudes. The lifetime cutoff uses the noise-free arc-length interval of that same sample.
+Both nearest-neighbour rules use the same point sets. For each seed, all profiles share the same uniform draws. A uniform random phase $\phi$ shifts the cosine density $1 + 0.8\cos(2\pi(s-\phi))$ and centres the quarter-circle trough at $\phi + 1/2$. The trough profile has density $1/7$ inside the trough and $9/7$ outside it.
 
-The ellipse and peanut use separate random streams for radius enlargement, with a total of eight million point sets across both curves and all sizes. The three enlargement factors reuse each point set. At n = 128, the grid cutoff flagged two ellipse samples and 39 peanut samples. Diagram emptiness agreed with the chord proxy in all 123 exceptional cases and in 13,050 separate checks at n = 128 and 512. For each curve, the separate checks used the first 2,000 point sets at n = 128 and the first 150 plus 25 additional α = 2 proxy misses at n = 512. The additional misses were selected from the first 20,000 point sets, excluding the first 150. Every selected point set was checked at all three factors.
+The separate full-diagram experiment used 20 new samples per profile at $n = 512$.
 
-The arc tables use 400,001 points and linear inverse interpolation, with trapezoidal integration for the ellipse and cumulative polyline lengths for the peanut. For the n = 32,768 interpolation check, Simpson integration and cubic inverse interpolation on grids of 1,600,001 and 3,200,001 points gave coordinate differences below 5.4 × 10⁻¹² on 200,001 probe points per curve. The eight largest-gap chords on 1,000 new samples per curve agreed within 4.8 × 10⁻¹². All 6,000 classifications agreed. Near a peanut inflection, interpolation error can exceed the chord–arc difference.
+### Radial noise
+
+Each point moves along its outward unit normal by a signed distance equal to the amplitude times an independent uniform draw from $[-1,1]$. Each clean sample reuses its noise draws across amplitudes. At each amplitude, both rules use the same noisy point set. The lifetime cutoff comes from the arc-length interval of the same sample without noise.
+
+### Radius enlargement
+
+The ellipse and peanut experiments used independent random streams and eight million point sets in total across both curves and all sample sizes. All three enlargement factors used the same point set in each trial.
+
+At $n = 128$, the grid cutoff flagged 2 ellipse samples and 39 peanut samples. The chord proxy agreed with diagram emptiness in all [123 exceptional cases](results/smooth_curve_checks/exceptional_summary.json) and in 13,050 separate checks. The table shows how we selected the point sets for those separate checks.
+
+| Sample size | Point sets selected per curve | Checks across both curves and all three factors |
+| --- | --- | ---: |
+| 128 | First 2,000 | 12,000 |
+| 512 | First 150 plus 25 additional proxy misses at $\alpha = 2$ | 1,050 |
+
+We selected the 25 additional misses per curve from the first 20,000 point sets, excluding the first 150. We tested every selected point set at all three factors.
+
+### Arc-length interpolation
+
+The arc-length tables use 400,001 points and linear inverse interpolation. We used trapezoidal integration for the ellipse and cumulative polyline lengths for the peanut.
+
+For the [interpolation check](results/smooth_curve_checks/interpolation.json) at $n = 32{,}768$, we used Simpson integration and cubic inverse interpolation on reference grids of 1,600,001 and 3,200,001 points.
+
+- Coordinate differences were below $5.4 \times 10^{-12}$ across 200,001 probe points per curve.
+- On 1,000 new samples per curve, the chord lengths for the eight largest gaps in each sample agreed within $4.8 \times 10^{-12}$.
+- All 6,000 classifications agreed.
+
+Near an inflection point of the peanut, interpolation error can exceed the difference between arc length and chord length.
 
 ## Reproduce
 

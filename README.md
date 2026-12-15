@@ -1,4 +1,4 @@
-# Loop detection in graph-geodesic persistent homology
+# Connectedness and loop detection in graph-geodesic persistent homology
 
 Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari.
 

@@ -1,7 +1,7 @@
 # Connectedness and loop detection in graph geodesic persistent homology
 
 Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari.
-[Paper 1 code and data (v1.0.3)](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3) · [Manuscript record](final_release/manuscript_record.json) · [Sampling and numerical checks](final_release/README.md#sampling-and-numerical-checks)
+[Paper 1 code and data (v1.0.3)](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3) · [Manuscript record](final_release/manuscript_record.json)
 
 ## Verify the archive
 

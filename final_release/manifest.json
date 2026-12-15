@@ -2,9 +2,9 @@
   "algorithm": "SHA-256",
   "scope": "All release files except this manifest.",
   "sha256": {
-    "CITATION.cff": "6a0c46003dd6d336a22e23cac73a50e53a4794d39a8d002e0cfc4ad44c064318",
+    "CITATION.cff": "80fe4180c620ddba915718d99f512efe7a631abf5d8a70c88688def2668bfbff",
     "LICENSE": "f759ddc5af29fc92b51fa0079c44a12af630cb246ece5de727a2b67ad51abfb3",
-    "README.md": "15b3f13ba9e0e1491ede07913f134d67cf6206ab1ceb77454d5a78b4a17b7090",
+    "README.md": "3dda8e54cc5db3ff5721555e2a92f4184d0c3f98309c7e76a26e71f7c5298218",
     "code/README.md": "322eadd40331e7883402f7b06d553c9ba7b3592d34f83a4fcc87067e7d10d9e5",
     "code/check_exceptional.py": "02ec8e3186441b440cb62154ab1a6636085dbfd5274879f38a8124888016b899",
     "code/check_interpolation.py": "bf1062045b2fb285599f01b959ac5cada83715f67522d7007086d8c20231376c",

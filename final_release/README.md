@@ -28,7 +28,7 @@ This command checks release hashes, rank summaries and selected seed replays, no
 - **Finite examples.** The eight-point certificate for Remark 2 is under `dense_shortcut`. The same report contains checks for Appendix B and Example 1. [Small examples](results/small_examples_verification.json), [certificate for Remark 1](results/polygon_certificate.json) and [circle reductions](results/intrinsic_circle_verification.json).
 - **Figures 1–6 and Remark 1.** The [seven TikZ sources](manuscript_figures/) match the manuscript and Overleaf project. Figure 3 illustrates arc support.
 
-Load `.npz` files with `numpy.load(path, allow_pickle=False)`. The configuration and individual studies record seeds, tolerances and sampling rules. The manifest records SHA-256 hashes for the release files. [Configuration](code/config.json) and [manifest](manifest.json).
+Load `.npz` files with `numpy.load(path, allow_pickle=False)`. The configuration and individual studies record seeds, tolerances and sampling rules. The manifest records SHA-256 hashes for code, data, and documentation. The manuscript record and figure files are checked by name without checksums. The paper verifier also compares the TikZ sources directly with the manuscript and Overleaf copies. [Configuration](code/config.json) and [manifest](manifest.json).
 
 ## Sampling and numerical checks
 

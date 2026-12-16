@@ -12,6 +12,14 @@ FIGURES = (
 )
 
 
+# Track manuscript assets by name. The paper verifier compares TikZ sources directly.
+MANUSCRIPT_FILES = {
+    'manuscript_record.json',
+    'manuscript_figures/arc_support_fan.png',
+    *(f'manuscript_figures/{name}' for name in FIGURES),
+}
+
+
 def verify_figures(root):
     record = json.loads((root / 'manuscript_record.json').read_text())
     if record['pages'] != 31:

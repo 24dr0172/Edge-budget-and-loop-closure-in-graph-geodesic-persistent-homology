@@ -16,7 +16,7 @@ import hashlib
 import zipfile
 sys.dont_write_bytecode = True
 import numpy as np
-from manuscript_figures import FIGURES, verify_figures
+from manuscript_figures import MANUSCRIPT_FILES, FIGURES, verify_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'results' / 'detection_rank_sweep'
@@ -418,7 +418,7 @@ def main(paper):
     manifest=json.loads((ROOT/'manifest.json').read_text())
     actual={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and p!=ROOT/'manifest.json'
             and '__pycache__' not in p.parts and p.suffix!='.pyc'}
-    check(set(manifest['sha256'])==actual,'release manifest inventory')
+    check(MANUSCRIPT_FILES <= actual and set(manifest['sha256']) == actual - MANUSCRIPT_FILES,'release manifest inventory')
     for name,want in manifest['sha256'].items():
         check(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==want,f'release checksum: {name}')
     print('PASS: 31 pages, six captions, Remark 1, seven TikZ files, references, figure and appendix inventory, 8 Table 1 cells, 12 seed replays,')

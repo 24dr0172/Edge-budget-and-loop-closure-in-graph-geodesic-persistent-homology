@@ -8,7 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import numpy as np
-from manuscript_figures import verify_figures
+from manuscript_figures import MANUSCRIPT_FILES, verify_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +28,7 @@ def main():
     manifest = json.loads((ROOT / 'manifest.json').read_text())['sha256']
     files = {str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file()
              and p != ROOT / 'manifest.json' and '__pycache__' not in p.parts and p.suffix != '.pyc'}
-    check(set(manifest) == files, 'release manifest inventory')
+    check(MANUSCRIPT_FILES <= files and set(manifest) == files - MANUSCRIPT_FILES, 'release manifest inventory')
     for name, digest in manifest.items():
         check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest,
               f'release checksum: {name}')

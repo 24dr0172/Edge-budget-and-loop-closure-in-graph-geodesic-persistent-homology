@@ -1,0 +1,39 @@
+% Fig. 5. The two kinds of Rips triangle in the proof of Lemma 3.
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.6pt},
+  forward/.style={supportblue,very thick,-{Stealth[length=2.2mm]}},
+  backward/.style={black,thick,densely dashed,-{Stealth[length=2.2mm]}}]
+\def\R{1.32}
+\begin{scope}
+  \draw[gray!75,thin] (0,0) circle (\R);
+  \coordinate (i) at (150:\R); \coordinate (j) at (90:\R); \coordinate (h) at (30:\R);
+  \fill[supportblue!13] (i)--(j)--(h)--cycle;
+  \draw[black,semithick] (i)--(j)--(h)--cycle;
+  \draw[forward] (148:\R) arc[start angle=148,end angle=94,radius=\R];
+  \draw[forward] (88:\R) arc[start angle=88,end angle=34,radius=\R];
+  \draw[backward] (34:1.60) arc[start angle=34,end angle=146,radius=1.60];
+  \node at (90:1.86) {$P_{hi}=-(P_{ij}+P_{jh})$};
+  \node[vertex,label=left:{$i$}] at (i) {};
+  \node[vertex,label=below:{$j$}] at (j) {};
+  \node[vertex,label=right:{$h$}] at (h) {};
+  \node at (0,-.85) {$a_3>1/2$};
+  \node at (0,-1.95) {$P_t(\partial\sigma)=0$};
+  \node[font=\small\bfseries] at (0,-2.45) {(a) One arc longer than $1/2$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+  \draw[gray!75,thin] (0,0) circle (\R);
+  \coordinate (i) at (90:\R); \coordinate (j) at (-30:\R); \coordinate (h) at (-150:\R);
+  \fill[supportblue!13] (i)--(j)--(h)--cycle;
+  \draw[black,semithick] (i)--(j)--(h)--cycle;
+  \foreach \a/\b in {88/-26,-32/-146,-152/-266}
+    \draw[forward] (\a:\R) arc[start angle=\a,end angle=\b,radius=\R];
+  \node[vertex,label=above:{$i$}] at (i) {};
+  \node[vertex,label=right:{$j$}] at (j) {};
+  \node[vertex,label=left:{$h$}] at (h) {};
+  \node at (30:1.65) {$a_1$};
+  \node at (-90:1.55) {$a_2$};
+  \node at (150:1.65) {$a_3$};
+  \node at (0,-1.95) {$P_t(\partial\sigma)=C$};
+  \node[font=\small\bfseries] at (0,-2.45) {(b) All arcs shorter than $1/2$};
+\end{scope}
+\end{tikzpicture}

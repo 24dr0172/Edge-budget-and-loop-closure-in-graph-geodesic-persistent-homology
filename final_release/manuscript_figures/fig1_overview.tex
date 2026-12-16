@@ -1,0 +1,47 @@
+% Fig. 1. Left and centre: the same eight points on a circle (angles below),
+% distance ordering, at edge counts 10 and 11. Right: the points of Remark 2.
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.4pt},
+  consec/.style={black,thick},
+  shortcut/.style={supportblue,thick,densely dashed}]
+\def\R{1.25}
+\newcommand{\samplepoints}{%
+  \draw[gray!60,thin] (0,0) circle (\R);
+  \foreach \k/\ang in {1/232,2/190,3/151.3,4/105,5/61.6,6/30,7/-7.4,8/-48}
+    \coordinate (p\k) at (\ang:\R);}
+% Left: one consecutive edge missing.
+\begin{scope}
+  \samplepoints
+  \draw[consec] (p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
+  \draw[shortcut] (p4)--(p6) (p5)--(p7) (p6)--(p8);
+  \foreach \k in {1,...,8} \node[vertex] at (p\k) {};
+  \node[font=\footnotesize,gray!50!black] at (0,-1.5) {missing edge};
+  \node[font=\small\bfseries] at (0,1.75) {Just before closure};
+  \node at (0,-2.05) {Empty $H_1$ diagram};
+\end{scope}
+% Centre: cycle closure.
+\begin{scope}[xshift=5.1cm]
+  \samplepoints
+  \draw[consec] (p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
+  \draw[consec,line width=1.7pt] (p8)--(p1);
+  \draw[shortcut] (p4)--(p6) (p5)--(p7) (p6)--(p8);
+  \foreach \k in {1,...,8} \node[vertex] at (p\k) {};
+  \node[font=\footnotesize] at (0,-1.5) {last consecutive edge};
+  \node[font=\small\bfseries] at (0,1.75) {At cycle closure};
+  \node at (0,-2.05) {One $H_1$ interval};
+\end{scope}
+% Right: the unsupported shortcut of Remark 2, angle = 360 * arc coordinate.
+\begin{scope}[xshift=10.2cm]
+  \draw[gray!60,thin] (0,0) circle (\R);
+  \foreach \k/\s in {1/.009,2/.109,3/.358,4/.458,5/.498,6/.528,7/.810,8/.811}
+    \coordinate (q\k) at ({360*\s}:\R);
+  \draw[consec] (q1)--(q2)--(q3)--(q4)--(q5)--(q6)--(q7)--(q8)--cycle;
+  \draw[badred,very thick,densely dashed] (q1)--(q4)
+    node[midway,below=1pt,font=\footnotesize] {shortcut};
+  \foreach \k in {1,...,8} \node[vertex] at (q\k) {};
+  \node[right=1pt] at (q1) {$x_1$};
+  \node[left=1pt] at (q4) {$x_4$};
+  \node[font=\small\bfseries] at (0,1.75) {Unsupported shortcut};
+  \node at (0,-2.05) {Two $H_1$ intervals};
+\end{scope}
+\end{tikzpicture}

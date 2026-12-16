@@ -1,0 +1,31 @@
+% Fig. 6. Example 1 at t = 2.1, coordinates computed from the angles in the text.
+\begin{tikzpicture}[font=\small,scale=1.65,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.65pt},
+  consecutive/.style={black,semithick},
+  extra/.style={supportblue,thick,densely dashed},
+  trianglefree/.style={black,very thick}]
+% Exact angular coordinates of Appendix C, Example 1 (raw units).
+\foreach \i/\theta in {0/30,1/85,2/150,3/255,4/290,5/335}
+  \coordinate (v\i) at ({2*cos(\theta)},{sin(\theta)});
+\draw[gray!70,thin,dotted] (0,0) ellipse[x radius=2,y radius=1];
+% At t=2.1 these are precisely the two 2-simplices.
+\fill[supportblue!13] (v0)--(v1)--(v4)--cycle;
+\fill[supportblue!13] (v0)--(v4)--(v5)--cycle;
+% Consecutive edges.
+\draw[consecutive] (v0)--(v1) (v4)--(v5)--(v0);
+% Triangle-free consecutive block.
+\draw[trianglefree] (v1)--(v2)--(v3)--(v4);
+% Added edges (dashing distinguishes them even in grayscale).
+\draw[extra] (v0)--(v4) (v1)--(v4);
+\node[vertex,label=above right:{$x_0$}] at (v0) {};
+\node[vertex,label=above:{$x_1$}] at (v1) {};
+\node[vertex,label=above left:{$x_2$}] at (v2) {};
+\node[vertex,label=below left:{$x_3$}] at (v3) {};
+\node[vertex,label=below right:{$x_4$}] at (v4) {};
+\node[vertex,label=right:{$x_5$}] at (v5) {};
+% Compact legend, below the ellipse.
+\draw[trianglefree] (-2,-1.53)--(-1.60,-1.53);
+\node[anchor=west,font=\footnotesize] at (-1.53,-1.53) {Edges in no triangle};
+\draw[extra] (.45,-1.53)--(.85,-1.53);
+\node[anchor=west,font=\footnotesize] at (.92,-1.53) {Added edges};
+\end{tikzpicture}

@@ -16,6 +16,7 @@ import hashlib
 import zipfile
 sys.dont_write_bytecode = True
 import numpy as np
+from manuscript_figures import FIGURES, verify_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'results' / 'detection_rank_sweep'
@@ -53,14 +54,19 @@ def main(paper):
         check(numbers == sorted(numbers), f'numeric citation order: {block}')
     check(all((ROOT / x).exists() for x in re.findall(r'\\path\{([^}]+)\}', text)),
           'manuscript release path missing')
-    manuscript_record=json.loads((ROOT/'manuscript_record.json').read_text())
+    manuscript_record = verify_figures(ROOT)
     source_titles=re.findall(r'\\title\{([^}]+)\}', text)
     check([' '.join(title.replace(r'\\', ' ').split()) for title in source_titles] ==
           [manuscript_record['title']], 'source title')
-    check(re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', text) ==
-          ['figures/arc_support_fan.png'], 'external figures')
-    check((paper / 'figures/arc_support_fan.png').read_bytes() ==
-          (ROOT / 'manuscript_figures/arc_support_fan.png').read_bytes(), 'figure asset')
+    inputs = re.findall(r'\\input\{([^}]+)\}', text)
+    check([path.removesuffix('.tex') for path in inputs] ==
+          ['figures/' + name.removesuffix('.tex') for name in FIGURES], 'TikZ inputs and order')
+    check(re.findall(r'\\label\{fig:([^}]+)\}', text) == [
+        'closure-schematic', 'short-hops', 'arc-support-fan', 'rank-containment',
+        'triangle-boundaries', 'ellipse'], 'numbered figure labels')
+    for name in FIGURES:
+        check((paper / 'figures' / name).read_bytes() ==
+              (ROOT / 'manuscript_figures' / name).read_bytes(), f'manuscript figure: {name}')
     check(re.findall(r'\\label\{(tab:[^}]+)\}', text) ==
           ['tab:rank-scaling', 'tab:radial-noise', 'tab:smooth-enlargement'], 'table labels')
     appendix = text[text.index(r'\appendix'):]
@@ -395,11 +401,18 @@ def main(paper):
     package=ROOT.parent
     overleaf=package/'focused-overleaf'
     check((overleaf/'main.tex').read_bytes()==(paper/'combined.tex').read_bytes(),'Overleaf source synchronization')
-    check((overleaf/'figures/arc_support_fan.png').read_bytes()==(paper/'figures/arc_support_fan.png').read_bytes(),
-          'Overleaf figure synchronization')
-    with zipfile.ZipFile(package/'focused-overleaf.zip') as z:
-        check(len(z.namelist())==3 and
-              set(z.namelist())=={'main.tex','README.md','figures/arc_support_fan.png'},'Overleaf zip contents')
+    captions = re.findall(r'^Fig\. ([0-9]+) ', pdftext, re.M)
+    check(captions == list('123456'), 'PDF figure captions')
+    check('Remark 1 (A loop before cycle closure)' in ' '.join(pdftext.split()), 'PDF Remark 1')
+    expected = {'main.tex', 'README.md'}
+    for name in FIGURES:
+        path = 'figures/' + name
+        expected.add(path)
+        check((overleaf / path).read_bytes() == (paper / path).read_bytes(),
+              f'Overleaf figure synchronization: {name}')
+    with zipfile.ZipFile(package / 'focused-overleaf.zip') as z:
+        check(len(z.namelist()) == len(expected) and set(z.namelist()) == expected,
+              'Overleaf zip contents')
         for name in z.namelist():
             check(z.read(name)==(overleaf/name).read_bytes(),'Overleaf zip synchronization')
     manifest=json.loads((ROOT/'manifest.json').read_text())
@@ -408,7 +421,7 @@ def main(paper):
     check(set(manifest['sha256'])==actual,'release manifest inventory')
     for name,want in manifest['sha256'].items():
         check(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==want,f'release checksum: {name}')
-    print('PASS: references, figure and appendix inventory, 8 Table 1 cells, 12 seed replays,')
+    print('PASS: 31 pages, six captions, Remark 1, seven TikZ files, references, figure and appendix inventory, 8 Table 1 cells, 12 seed replays,')
     print('      observed miss ranges, 24 local/full-rank rechecks and clean-circle checks,')
     print('      radial-noise, locality, peanut and radius checks, PDF identity,')
     print('      Overleaf synchronization and the complete release manifest.')

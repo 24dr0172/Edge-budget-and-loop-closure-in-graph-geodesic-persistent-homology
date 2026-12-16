@@ -1,0 +1,13 @@
+% Example in Remark 1, drawn with the coordinates of the text.
+\begin{tikzpicture}[font=\small,scale=2.1,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.4pt}]
+\coordinate (x1) at (0,0); \coordinate (x2) at (1,0);
+\coordinate (x3) at (1,1); \coordinate (x4) at (0,.9);
+\coordinate (x5) at (-.1,1.01); \coordinate (x6) at (-.2,1.8);
+\draw[thin,densely dashed] (x6)--(x1);
+\fill[supportblue!13] (x4)--(x5)--(x6)--cycle;
+\draw[semithick] (x4)--(x5)--(x6)--cycle;
+\draw[line width=1.5pt] (x1)--(x2)--(x3)--(x4)--cycle;
+\foreach \k/\pos in {1/below left,2/below right,3/above right,4/below right,5/left,6/above}
+  \node[vertex,label={[label distance=-1pt]\pos:{$x_\k$}}] at (x\k) {};
+\end{tikzpicture}

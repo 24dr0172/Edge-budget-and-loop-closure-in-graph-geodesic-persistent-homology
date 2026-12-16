@@ -2,7 +2,7 @@
 
 Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari. The accompanying paper studies connectedness and loop detection in graph geodesic persistent homology for samples of simple closed curves, including circle orderings, radius enlargement, radial noise, and numerical locality checks.
 
-This release accompanies the 30-page manuscript. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.3 release](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3).
+This release accompanies the 31-page manuscript. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.3 release](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3).
 
 ## Install and verify
 
@@ -26,7 +26,7 @@ This command checks release hashes, rank summaries and selected seed replays, no
 - **Appendix A.** The locality runs include the grid estimates used in Appendix D. [Locality results](results/noncircular_locality/).
 - **Limitations.** At a = 0.9 and n = 512, the two rules use the same twenty samples. The first non-empty prefix came before cycle closure seven times for symmetric kNN and twice for mutual kNN. [First non-empty prefixes](results/first_nonempty/) and [paired closure diagrams](results/peanut_neck/).
 - **Finite examples.** The eight-point certificate for Remark 2 is under `dense_shortcut`. The same report contains checks for Appendix B and Example 1. [Small examples](results/small_examples_verification.json), [certificate for Remark 1](results/polygon_certificate.json) and [circle reductions](results/intrinsic_circle_verification.json).
-- **Figure 2.** Figure 1 is drawn directly in the manuscript source. [Arc-support figure](manuscript_figures/arc_support_fan.png).
+- **Figures 1–6 and Remark 1.** The [seven TikZ sources](manuscript_figures/) match the manuscript and Overleaf project. Figure 3 illustrates arc support.
 
 Load `.npz` files with `numpy.load(path, allow_pickle=False)`. The configuration and individual studies record seeds, tolerances and sampling rules. The manifest records SHA-256 hashes for the release files. [Configuration](code/config.json) and [manifest](manifest.json).
 

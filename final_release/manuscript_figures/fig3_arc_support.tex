@@ -1,0 +1,16 @@
+% Fig. 3. The triangles used in the proof of Theorem 2.
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.6pt}]
+\coordinate (w0) at (0,0); \coordinate (w1) at (.95,.86);
+\coordinate (w2) at (2.35,1.30); \coordinate (w3) at (3.75,.86);
+\coordinate (w4) at (4.7,0);
+\fill[supportblue!13] (w0)--(w1)--(w2)--(w3)--(w4)--cycle;
+\draw[supportblue,semithick] (w0)--(w2) (w0)--(w3);
+\draw[black,very thick] (w0)--(w1)--(w2)--(w3)--(w4);
+\draw[black,semithick,densely dashed] (w0)--(w4) node[midway,below=2pt] {$\{a,b\}$};
+\node[vertex,label=left:{$p=a=w_0$}] at (w0) {};
+\node[vertex,label=above left:{$w_1$}] at (w1) {};
+\node[vertex,label=above:{$w_2$}] at (w2) {};
+\node[vertex,label=above right:{$w_3$}] at (w3) {};
+\node[vertex,label=right:{$w_4=b$}] at (w4) {};
+\end{tikzpicture}

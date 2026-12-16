@@ -1,0 +1,22 @@
+% Fig. 4. Lemma 4 in lifted coordinates, drawn with x/y = 0.4.
+\begin{tikzpicture}[font=\small,x=1.45cm,y=1cm,line cap=round,
+  vertex/.style={circle,fill=black,inner sep=1.5pt}]
+\draw[gray!65,thin,-{Stealth[length=2mm]}] (-3.22,0)--(3.35,0);
+\foreach \p/\lab in {-3/-y,-.6/2x-y,0/0,1.2/x,3/y} {
+  \draw[thin] (\p,-.07)--(\p,.07);
+  \node at (\p,-.3) {\strut$\lab$};
+}
+\foreach \p/\lab in {0/i,1.2/j,3/h} {
+  \node[vertex] at (\p,0) {};
+  \node at (\p,.27) {\strut$\lab$};
+}
+\foreach \p/\h in {-3/1.5,-.6/.8}
+  \draw[gray!65,dotted,thick] (\p,.1)--(\p,\h);
+\draw[gray!65,dotted,thick] (3,.5)--(3,1.5);
+\draw[supportblue,very thick] (-3,1.5)--(3,1.5)
+  node[midway,above=2pt] {samples counted by $r_i(h)$};
+\draw[black,very thick,densely dashed] (-.6,.8)--(3,.8)
+  node[midway,above=1pt] {samples counted by $r_j(h)$};
+\foreach \p in {-3,3} \draw[supportblue,thick,fill=white] (\p,1.5) circle[radius=1.65pt];
+\foreach \p in {-.6,3} \draw[black,thick,fill=white] (\p,.8) circle[radius=1.65pt];
+\end{tikzpicture}

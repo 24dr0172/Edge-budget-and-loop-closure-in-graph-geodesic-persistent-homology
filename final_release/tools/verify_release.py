@@ -8,6 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import numpy as np
+from manuscript_figures import verify_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +24,7 @@ def check(condition, description):
 
 
 def main():
+    verify_figures(ROOT)
     manifest = json.loads((ROOT / 'manifest.json').read_text())['sha256']
     files = {str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file()
              and p != ROOT / 'manifest.json' and '__pycache__' not in p.parts and p.suffix != '.pyc'}
@@ -109,7 +111,7 @@ def main():
         meta = json.loads((ROOT / 'results/smooth_curve_checks' / result).read_text())
         check(meta['verification_script_sha256'] == hashlib.sha256((ROOT / 'code' / script).read_bytes()).hexdigest(),
               f'{result} script provenance')
-    print('PASS: release checksums, rank arrays and seed replays, noise and winding records,')
+    print('PASS: 31-page record, seven TikZ sources, release checksums, rank arrays and seed replays, noise and winding records,')
     print('      peanut diagrams and event records, and numerical-check provenance.')
     print('This checks saved evidence; it does not check the manuscript or prove its theorems.')
 

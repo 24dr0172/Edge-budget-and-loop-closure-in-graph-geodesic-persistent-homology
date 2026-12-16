@@ -1,0 +1,37 @@
+% Fig. 2. (a) the routes of Definition 2; (b) the crossing step of Theorem 1.
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+  vertex/.style={circle,fill=black,inner sep=1.6pt},
+  existing/.style={black,semithick},route/.style={supportblue,very thick}]
+\begin{scope}
+  \coordinate (a) at (0,0); \coordinate (w1) at (.95,.86);
+  \coordinate (w2) at (2.35,1.30); \coordinate (w3) at (3.75,.86);
+  \coordinate (b) at (4.7,0);
+  \draw[existing] (a)--(w1)--(w2);
+  \draw[black,densely dashed,semithick] (a)--(b)
+    node[midway,below=2pt] {candidate edge $e$};
+  \draw[route] (a)--(w2)--(w3)--(b);
+  \node[vertex,label=left:{$a=w_0$}] at (a) {};
+  \node[vertex,label=above left:{$w_1$}] at (w1) {};
+  \node[vertex,label=above:{$w_2$}] at (w2) {};
+  \node[vertex,label=above right:{$w_3$}] at (w3) {};
+  \node[vertex,label=right:{$w_4=b$}] at (b) {};
+  \node at (2.35,-.95) {$\rho_e(a,w_2),\ \rho_e(w_2,b)\le c(a,b)$};
+  \node[font=\small\bfseries] at (2.35,-1.5) {(a) Before $e$ enters};
+\end{scope}
+% The line is the vertex order, not the geometry of the curve.
+\begin{scope}[xshift=7.4cm]
+  \coordinate (i) at (0,0); \coordinate (a) at (1.05,0);
+  \coordinate (j) at (2.35,0); \coordinate (b) at (3.65,0);
+  \coordinate (h) at (4.7,0);
+  \draw[gray!55,thin] (-.15,0)--(4.85,0);
+  \draw[existing] (i) to[out=65,in=115] node[midway,above,font=\footnotesize] {$P[i,a]$} (a);
+  \draw[existing] (b) to[out=65,in=115] node[midway,above,font=\footnotesize] {$P[b,h]$} (h);
+  \draw[existing,very thick] (a) to[out=65,in=115] node[midway,above=1pt] {$e$} (b);
+  \draw[route] (a) to[out=45,in=135] (j);
+  \draw[route] (j) to[out=45,in=135] (b);
+  \foreach \v in {i,a,j,b,h} \node[vertex] at (\v) {};
+  \foreach \v in {i,a,j,b,h} \node at ([yshift=-9pt]\v) {\strut$\v$};
+  \node at (2.35,-.95) {$D_M(a,j),\ D_M(j,b)\le c(a,b)$};
+  \node[font=\small\bfseries] at (2.35,-1.5) {(b) A shortest path jumps over $j$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Compile from the release root. Each drawing occupies a separate page.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{supportblue}{RGB}{36,89,145}
+\definecolor{badred}{RGB}{190,70,50}
+\pagestyle{empty}
+\newcommand{\drawing}[2]{%
+  \vspace*{\fill}\begin{center}
+  \input{manuscript_figures/#2.tex}\par\bigskip
+  \textbf{#1}
+  \end{center}\vspace*{\fill}\clearpage}
+\begin{document}
+\drawing{Figure 1}{fig1_overview}
+\drawing{Figure 2}{fig2_short_hops_crossing}
+\drawing{Figure 3}{fig3_arc_support}
+\drawing{Figure 4}{fig4_rank_containment}
+\drawing{Figure 5}{fig5_triangle_boundaries}
+\drawing{Figure 6}{fig6_ellipse}
+\drawing{Remark 1}{fig_remark1_polygon}
+\end{document}

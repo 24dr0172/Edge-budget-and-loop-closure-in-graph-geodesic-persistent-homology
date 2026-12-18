@@ -1,0 +1,5 @@
+delta,Symmetric kNN empty,Symmetric kNN meets cutoff,Symmetric kNN contains R,Mutual kNN empty,Mutual kNN meets cutoff,Mutual kNN contains R
+0,266,134,134,281,119,119
+0.0005,151,133,129,155,120,118
+0.002,0,134,89,0,120,100
+0.01,0,129,0,0,129,0

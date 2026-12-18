@@ -4,18 +4,60 @@ Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and 
 
 This release accompanies the 31-page manuscript. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.3 release](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3).
 
-## Install and verify
+## Reproduce from release.zip
 
-The commands below create a Python 3.12 virtual environment alongside the release. The manuscript check also uses the Poppler commands `pdfinfo` and `pdftotext`. [Pinned Python dependencies](code/requirements.txt).
+Unzip the archive and open a terminal in the extracted `release/` directory, beside `manifest.json`. The same commands work from `final_release/` in a repository checkout. You can verify the numerical results, regenerate Tables 1–3 and compile Figures 1–6 and the Remark 1 drawing with this package alone. The companion LaTeX, paper PDF and Overleaf ZIP are only needed for the optional manuscript check.
+
+### 1. Install the numerical dependencies
+
+Use 64-bit Python 3.12 with `venv` and `pip`. The examples use a POSIX shell. On Ubuntu 24.04, if Python reports that `ensurepip` is unavailable, install `python3.12-venv` with your package manager and repeat the first command. On Windows use `py -3.12 -m venv ..\.geodesic-env`, activate with `..\.geodesic-env\Scripts\Activate.ps1` in PowerShell and use `python` instead of `python3`.
 
 ```sh
 python3.12 -m venv ../.geodesic-env
 . ../.geodesic-env/bin/activate
 python3 -m pip install -r code/requirements.txt
-python3 tools/verify_release.py
+python3 -m pip check
 ```
 
-This command checks release hashes, rank summaries and selected seed replays, noise and winding records, peanut diagrams, and numerical-check provenance. Run `python3 tools/verify_paper.py` from this folder in the complete companion package to compare the manuscript's reported results with the saved evidence and verify the PDF and Overleaf files. The default manuscript directory is `../main-paper/`. Use `--manuscript-dir /path/to/main-paper` to verify another copy of the manuscript alongside the same Overleaf project.
+The [requirements](code/requirements.txt) pin NumPy, SciPy and Ripser. Keep the environment and generated files outside this directory. The manifest checks the file inventory as well as file contents.
+
+### 2. Verify the archived numbers
+
+```sh
+python3 tools/verify_numbers.py
+```
+
+This runs the release integrity check, compares all 92 table values with [the reported values](tools/expected/), checks the saved diagrams, noise, winding, locality, interpolation and radius results, and replays selected seeds and batches. It also runs the finite examples and the larger circle checks. A successful run ends with `Numerical verification complete`. For the shorter integrity check alone use `python3 tools/verify_release.py`. Neither command needs TeX. Keep Python assertions enabled.
+
+These checks use the archived evidence. To recompute the experiments, see [Regenerate and compare](#regenerate-and-compare).
+
+### 3. Rebuild the tables and figures
+
+```sh
+python3 tools/build_tables.py
+```
+
+This writes `table1.csv`, `table2.csv`, `table3.csv` and a self-contained `tables.tex` in `../reproduced/`. The script counts rank ties from the uniform arrays for Table 1 and groups the 3,200 noise records by amplitude and rule for Table 2. For Table 3 it combines the three radius studies, using the million-sample circle results for doubling at 4,096 and 32,768 points. Tables 1 and 3 use percentages. Table 2 gives counts out of 400.
+
+For PDFs, install [Tectonic](https://tectonic-typesetting.github.io/) or a TeX distribution with pdfLaTeX, TikZ/PGF including `arrows.meta`, Latin Modern, geometry, amsmath, amssymb and booktabs. On Ubuntu the TeX Live packages `texlive-latex-base`, `texlive-latex-recommended`, `texlive-pictures`, `texlive-fonts-recommended` and `lmodern` provide these components. Tectonic may download packages on first use.
+
+```sh
+python3 tools/build_figures.py --engine tectonic
+(cd ../reproduced && tectonic tables.tex)
+```
+
+Alternatively, with pdfLaTeX run
+
+```sh
+python3 tools/build_figures.py --engine pdflatex
+(cd ../reproduced && pdflatex -halt-on-error tables.tex)
+```
+
+Open `../reproduced/figures.pdf` for the six numbered figures followed by the Remark 1 drawing, one per page. The [wrapper](tools/figures.tex) supplies the two custom colours and arrow library. Open `../reproduced/tables.pdf` for the three numerical tables. These standalone PDFs reproduce the drawings and values with short labels, without the article layout or full captions.
+
+### Optional manuscript comparison
+
+Only in the complete companion package, run `python3 tools/verify_paper.py` with Poppler's `pdfinfo` and `pdftotext` installed. It compares the saved results, references, figures and PDF with `../main-paper/`, `../focused-overleaf/` and `../focused-overleaf.zip`. The option `--manuscript-dir /path/to/main-paper` changes the manuscript path. This step is unnecessary for standalone reproduction.
 
 ## Data map
 
@@ -67,9 +109,26 @@ For the [interpolation check](results/smooth_curve_checks/interpolation.json) at
 
 Near an inflection point of the peanut, interpolation error can exceed the difference between arc length and chord length.
 
-## Reproduce
+## Regenerate and compare
 
-The code guide gives full-cohort commands and single-seed replays for the clean-circle, peanut and radial-noise studies. Full runs can take hours. Run generators in a copy to preserve the supplied outputs under `results/`. [Code guide](code/README.md).
+Start in the original release directory. Use a new copy for each run so you preserve the distributed files. The following example regenerates the 123 exceptional diagrams and the interpolation study.
+
+```sh
+python3 -c "import shutil; shutil.copytree('.', '../rerun')"
+(cd ../rerun && python3 code/check_exceptional.py && python3 code/check_interpolation.py)
+python3 tools/compare_results.py ../rerun/results
+```
+
+For the full numerical studies, run the [full study commands](code/README.md#full-study-generation) inside `../rerun/`. Allow several hours or more. Then return to the original release directory and run
+
+```sh
+python3 tools/compare_results.py ../rerun/results
+python3 tools/build_tables.py --results ../rerun/results --output ../rerun-tables
+```
+
+The comparison checks the CSV, JSON and NPZ inventory, field names, row order, array shapes, types and values. Integer counts and labels must agree exactly. Floating-point comparisons use relative tolerance 1e-10 and absolute tolerance 1e-12. The comparison reports differences in script hashes and the rank sweep's elapsed seconds separately. It ignores packaging differences such as ZIP compression. A copied file can match without being regenerated. Keep the run logs to document which commands finished.
+
+Use `verify_release.py` and `verify_numbers.py` on the pristine archive. Their checksums protect the original bytes, so rerunning generators in that directory can cause a checksum failure even when the numerical results agree. The release contains no manuscript checksums.
 
 ## AI use, citation and license
 

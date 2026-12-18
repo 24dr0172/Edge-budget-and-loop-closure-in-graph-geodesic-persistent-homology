@@ -2,6 +2,8 @@
 
 Run these commands from the release root after installing the pinned dependencies. The configuration summarises the seeds, sizes and tolerances. Study-specific protocols are under `results/`. Generators replace their outputs there. Run them in a copy to preserve the supplied records. [Dependencies](requirements.txt) and [configuration](config.json).
 
+For a single numerical verification command run `python3 tools/verify_numbers.py`. See the [standalone instructions](../README.md#reproduce-from-releasezip) for Python and TeX prerequisites, the table and figure builds, and how to compare regenerated files.
+
 ## Verification and sample replays
 
 ```sh
@@ -25,7 +27,11 @@ The million-sample circle runs at n = 4,096 and 32,768 replay the batch counts e
 
 ## Full study generation
 
+Run the following commands in a **copy** of the release root with the environment activated. The first two commands replay each case against the supplied CSV and checkpoint files. Keep those files in place. The remaining generators overwrite outputs. Run the locality study before the smooth-curve study, and regenerate radial noise before checking winding.
+
 ```sh
+python3 code/clean_circle.py --all
+python3 code/peanut_detection.py --all
 python3 code/rank_table_sweep.py
 python3 code/radial_noise_knn.py --output results/radial_noise_knn.csv --workers 4
 python3 code/noise_winding_check.py
@@ -42,3 +48,5 @@ The two `--all` replay commands above recompute the clean-circle and peanut dete
 The winding check reconstructs the 258 graphs that meet the half-lifetime cutoff at noise amplitude 0.01. It records the fundamental graph cycles obtained from a spanning tree and replaces `results/radial_noise_winding.csv`.
 
 For Table 3, the circle generator classifies diagram emptiness using the circle theorem and the ellipse and peanut generators evaluate the consecutive-chord event. The smooth-curve samples use independent draws for each curve and size. The full-diagram spot checks and the exceptional-sample checks compare the chord event with diagram emptiness.
+
+Return to the pristine release and run `python3 tools/compare_results.py ../rerun/results` if the copy is named `../rerun`. The [comparison guide](../README.md#regenerate-and-compare) describes tolerance and metadata handling.

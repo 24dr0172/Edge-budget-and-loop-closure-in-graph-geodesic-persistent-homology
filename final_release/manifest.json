@@ -4,8 +4,8 @@
   "sha256": {
     "CITATION.cff": "80fe4180c620ddba915718d99f512efe7a631abf5d8a70c88688def2668bfbff",
     "LICENSE": "f759ddc5af29fc92b51fa0079c44a12af630cb246ece5de727a2b67ad51abfb3",
-    "README.md": "b9f9eb45893595f0953cfaa019a124f4c63cb24e2cbf6c769ae121c4997888cb",
-    "code/README.md": "322eadd40331e7883402f7b06d553c9ba7b3592d34f83a4fcc87067e7d10d9e5",
+    "README.md": "153d535efdcf79fbf211b814a55ca84208c6a4b25f7ba59a5b1a26f3ca64c45d",
+    "code/README.md": "a50d1521829a8d8ac9c7149fc7df434cfc352f447f36e4ab4c84d849faf7b2cd",
     "code/check_exceptional.py": "02ec8e3186441b440cb62154ab1a6636085dbfd5274879f38a8124888016b899",
     "code/check_interpolation.py": "bf1062045b2fb285599f01b959ac5cada83715f67522d7007086d8c20231376c",
     "code/check_noncircular_locality.py": "ded8e696e449ce2c40e8f4a022c2a274b6d5a55966863961ffa11d7fea4e4a8b",
@@ -504,8 +504,17 @@
     "results/smooth_curve_enlargement/curve_constants.json": "e5ee680329f8bf504988964e664e9b365c2897022590db80b5ffab4dcbff38ca",
     "results/smooth_curve_enlargement/spot_checks.csv": "8622a838734c266f2006df95af7651f9b2243650e755597be9ddfcc425bd363b",
     "results/smooth_curve_enlargement/summary.csv": "04c2b60fd0af137aa168bb063ea83941b776377458977a0efa4f92f3748c5896",
+    "tools/build_figures.py": "e733757e4fdade291725b3aa09c6e1e5bfcfd49438429d5a147abd1a046c915f",
+    "tools/build_tables.py": "12e4627de75a2b0d541caaa2f2613ba0a2f30ce7b8ef19f595c24890b09c5bf6",
+    "tools/compare_results.py": "f36a9ea1eaf8238e5758df412b58c127c2b6ccd04fb5b838df1a116b07f27f09",
+    "tools/evidence.py": "42efbbe51536b40d338f480942ff86aa0ba0ac49c86612e095cc901fa617dfe9",
+    "tools/expected/table1.csv": "4c1b8b3d0d59b4c9c4e451f40cdbb02d775dd11164fe17ab24c08c086db0a941",
+    "tools/expected/table2.csv": "a6b7a9eea3d6706b7afd838b54af27487c455d9015fb60ac6f94bd83960836fa",
+    "tools/expected/table3.csv": "2e2dd851f37ef63f2391391ec675da6a2d4b4727c47a8e76e09fccc44f475f90",
+    "tools/figures.tex": "9214839dcabe0c2018190c1208759c0aa1e15747ddda337fc84ff4d0a082c984",
     "tools/manuscript_figures.py": "e0c6c2d05f543ffddd7e3db9715bcc8cdb3b8537451ceaf02ab392b058977e93",
-    "tools/verify_paper.py": "cf37f0ad4b0befe80c9ae40de21bc34e0ef2ed1f676e8533453b0e45421b0801",
+    "tools/verify_numbers.py": "9852511dbf2ba6174365a8427cb927f3ac3f36daa8a510284159e5a464c4e805",
+    "tools/verify_paper.py": "1f09eba101b3a8ccf103861053f0affd618a872d20ddccd1d97572a9a7af2a2f",
     "tools/verify_release.py": "21220db775870f1832200aa583be66c409acea20154c3d545787dcb4b9c6ee4d"
   }
 }

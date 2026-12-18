@@ -119,6 +119,7 @@ def main(paper):
                 check(cell==f'{100*count/reps:.1f}', f'Table 1 entry {n}/{profile}/{method}')
     check(len(displayed)==2, 'Table 1 rows')
     introduction = section(text, r'\section{Introduction}', r'\section{Preliminaries}').replace('$', '')
+    circle_results = section(text, r'\label{tab:rank-scaling}', r'\label{sec:radial-noise}').replace('$', '')
     conclusion = section(text, r'\section{Conclusion}', r'\section*{Statements and Declarations}').replace('$', '')
     miss_ranges = []
     for method in sweep.METHODS:
@@ -126,7 +127,7 @@ def main(paper):
         misses = [100 - float(row['tie_percent']) for row in uniform_rows]
         low, high = f'{min(misses):.1f}', f'{max(misses):.1f}'
         tex_range = low + '--' + high + r'\%'
-        check(tex_range in introduction and tex_range in conclusion, f'observed miss range for {method}')
+        check(tex_range in introduction and tex_range in circle_results, f'observed miss range for {method}')
         miss_ranges.append(f'{low}–{high}%')
     event_records=rows(ROOT/'results/clean_closure/events.csv')
     check(len(event_records)==660,'clean-circle event records')
@@ -220,6 +221,7 @@ def main(paper):
               3<=int(r['shortest_winding_one_cycle_vertices'])<512,'noise winding witness')
     baseline={(r['seed'],r['method']):r for r in noise if float(r['delta'])==0}
     check(set(observed) == set(noise_study.AMPLITUDES), 'Table 2 noise amplitudes')
+    cutoff_misses = {method: [] for method in sweep.METHODS}
     for delta in noise_study.AMPLITUDES:
         actual=[]
         for method in sweep.METHODS:
@@ -227,6 +229,8 @@ def main(paper):
             check(len(group) == len(noise_seeds) and {int(r['seed']) for r in group} == noise_seeds,
                   'radial pairing')
             actual += [sum(int(r[k]) for r in group) for k in ('empty','at_least_half','all_consecutive')]
+            missed = sum(int(r['at_least_half']) == 0 for r in group)
+            cutoff_misses[method].append(100 * missed / len(group))
             if delta == .002:
                 ratio = median(float(r['longest_ratio']) for r in group)
                 check(100 * ratio < float(median_limit[1]),
@@ -235,6 +239,14 @@ def main(paper):
                 changed=sum(int(r['at_least_half']) and not int(baseline[r['seed'],method]['at_least_half']) for r in group)
                 check(changed==({'OR_kNN':80,'mutual_kNN':86}[method]),'paired noise transitions')
         check(observed[delta]==actual,f'Table 2 at {delta}')
+
+    conclusion = ' '.join(conclusion.split())
+    for method, values in cutoff_misses.items():
+        low, high = min(values), max(values)
+        rule = method_names[method].split()[0].lower()
+        expected = f'{low:g}--{high:g}' + r'\% of the ' + rule + ' kNN'
+        check(expected in conclusion, f'conclusion half-lifetime miss range for {method}')
+        miss_ranges.append(f'{low:g}–{high:g}%')
 
     peanut=rows(ROOT/'results/first_nonempty/trials.csv')
     closure=rows(ROOT/'results/peanut_neck/trials.csv')
@@ -403,7 +415,9 @@ def main(paper):
     check((overleaf/'main.tex').read_bytes()==(paper/'combined.tex').read_bytes(),'Overleaf source synchronization')
     captions = re.findall(r'^Fig\. ([0-9]+) ', pdftext, re.M)
     check(captions == list('123456'), 'PDF figure captions')
-    check('Remark 1 (A loop before cycle closure)' in ' '.join(pdftext.split()), 'PDF Remark 1')
+    remark = ('Remark 1. An ε-neighbourhood graph can acquire a persistent cycle '
+              'before all consecutive edges are present.')
+    check(remark in ' '.join(pdftext.split()), 'PDF Remark 1')
     expected = {'main.tex', 'README.md'}
     for name in FIGURES:
         path = 'figures/' + name
@@ -422,7 +436,7 @@ def main(paper):
     for name,want in manifest['sha256'].items():
         check(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==want,f'release checksum: {name}')
     print('PASS: 31 pages, six captions, Remark 1, seven TikZ files, references, figure and appendix inventory, 8 Table 1 cells, 12 seed replays,')
-    print('      observed miss ranges, 24 local/full-rank rechecks and clean-circle checks,')
+    print('      clean-circle and conclusion miss ranges, 24 local/full-rank rechecks and clean-circle checks,')
     print('      radial-noise, locality, peanut and radius checks, PDF identity,')
     print('      Overleaf synchronization and the complete release manifest.')
     print('This checks the reported evidence and document consistency, not the proofs.')

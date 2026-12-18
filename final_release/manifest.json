@@ -8,7 +8,7 @@
     "code/README.md": "322eadd40331e7883402f7b06d553c9ba7b3592d34f83a4fcc87067e7d10d9e5",
     "code/check_exceptional.py": "02ec8e3186441b440cb62154ab1a6636085dbfd5274879f38a8124888016b899",
     "code/check_interpolation.py": "bf1062045b2fb285599f01b959ac5cada83715f67522d7007086d8c20231376c",
-    "code/check_noncircular_locality.py": "e766960fa6436c81c7870c88c0450d12ea24df235230830adee35c6492b518f8",
+    "code/check_noncircular_locality.py": "ded8e696e449ce2c40e8f4a022c2a274b6d5a55966863961ffa11d7fea4e4a8b",
     "code/clean_circle.py": "b4fac99e264911c0cd918b384badf0cf54c64cd59c523db1ac8478572d28652f",
     "code/config.json": "db3e9b0a8b2fff7844e0a7445fdbe402a4f5eb1454c516d8115dd1a4859f2c9e",
     "code/finite_diagram.py": "3ff6c7ddde659c3ef4c685d97c36ae4666b69fb0219ba538e8c4948c4aac8128",
@@ -505,7 +505,7 @@
     "results/smooth_curve_enlargement/spot_checks.csv": "8622a838734c266f2006df95af7651f9b2243650e755597be9ddfcc425bd363b",
     "results/smooth_curve_enlargement/summary.csv": "04c2b60fd0af137aa168bb063ea83941b776377458977a0efa4f92f3748c5896",
     "tools/manuscript_figures.py": "e0c6c2d05f543ffddd7e3db9715bcc8cdb3b8537451ceaf02ab392b058977e93",
-    "tools/verify_paper.py": "7660864259b3ab0a5fc44b44b9687baa72eda49d492590810cf907d7c7708dd6",
+    "tools/verify_paper.py": "cf37f0ad4b0befe80c9ae40de21bc34e0ef2ed1f676e8533453b0e45421b0801",
     "tools/verify_release.py": "21220db775870f1832200aa583be66c409acea20154c3d545787dcb4b9c6ee4d"
   }
 }

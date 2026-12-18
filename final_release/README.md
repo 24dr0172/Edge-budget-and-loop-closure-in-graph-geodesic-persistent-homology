@@ -2,7 +2,7 @@
 
 Code and numerical evidence for the manuscript by Shivam Singh, Annesha Sen and S. P. Tiwari. The accompanying paper studies connectedness and loop detection in graph geodesic persistent homology for samples of simple closed curves, including circle orderings, radius enlargement, radial noise, and numerical locality checks.
 
-This release accompanies the 31-page manuscript. The manuscript and its Overleaf project are distributed in the companion manuscript package. [Manuscript record](manuscript_record.json) and [v1.0.3 release](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3).
+[Manuscript record](manuscript_record.json) and [v1.0.3 release](https://github.com/24dr0172/Edge-budget-and-loop-closure-in-graph-geodesic-persistent-homology/releases/tag/v1.0.3).
 
 ## Reproduce from release.zip
 
